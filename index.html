@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HBF106 video review</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1214;--panel:#171b1e;--line:#2a3136;--ink:#ecf1f3;--mute:#98a4ab;--acc:#1f9bd1;--ok:#35b779;--warn:#f2b632;--bad:#ff6b5e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{border:1px solid var(--line);background:#20262a;border-radius:8px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.btn:hover{border-color:#47535a}.btn:disabled{opacity:.45;cursor:default}
+.pri{background:var(--acc);border-color:var(--acc);color:#03141c;font-weight:600}
+.go{background:var(--ok);border-color:var(--ok);color:#04150d;font-weight:600}
+.on{border-color:var(--acc);color:#8fd6f5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 390px;height:100%}
+header{grid-column:1/-1;display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:10px 18px;background:var(--panel);border-bottom:1px solid var(--line)}
+h1{font-size:18px;line-height:1.2;font-weight:600;margin:0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px}
+.tab{flex:none;border:1px solid var(--line);background:none;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#03141c;font-weight:600}
+.tab i{font-style:normal;font-size:13px;margin-left:6px;opacity:.85}
+.who{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.who input{width:150px;min-height:44px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:16px;color:var(--ink)}
+@media(max-width:900px){#app{display:block;height:auto}.who{margin-left:0}}
+</style>
+<div id="app">
+<header>
+  <h1>HBF106 video review</h1>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Hooks"></div>
+  <label class="who" for="name">Your name <input id="name" autocomplete="name" maxlength="40"></label>
+</header>
+<style>
+.stage{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px;padding:12px 18px 14px;min-height:0}
+.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.line p{margin:0;color:var(--mute);flex:1 1 220px}
+.screen{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;min-height:0;background:#000;border-radius:10px;overflow:hidden;position:relative}
+.pic{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;touch-action:manipulation}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#000}
+#draw{position:absolute;inset:0;cursor:pointer}
+#draw.arm{cursor:crosshair;touch-action:none}
+.box{position:absolute;border:2px solid var(--warn);border-radius:4px;background:rgba(242,182,50,.14);pointer-events:none}
+.load{position:absolute;inset:auto 0 12px;text-align:center;font-size:14px;pointer-events:none}
+.load span{background:rgba(0,0,0,.75);padding:5px 12px;border-radius:6px}
+.bar{position:relative;height:44px;cursor:pointer;touch-action:none}
+.track,.fill{position:absolute;left:0;top:26px;height:6px;border-radius:3px;background:#2d363b;right:0}
+.fill{right:auto;background:var(--acc);pointer-events:none}
+.head{position:absolute;top:19px;width:2px;height:20px;background:#fff;pointer-events:none}
+.mk{position:absolute;top:4px;width:16px;height:16px;margin-left:-8px;padding:0;border-radius:50%;background:var(--warn);border:2px solid var(--bg);cursor:pointer}
+.mk::after{content:"";position:absolute;inset:-10px -6px}
+.mk.sent{background:var(--acc)}.mk.done{background:var(--ok)}
+.tc{font-variant-numeric:tabular-nums;font-size:15px}
+.hint{color:var(--mute);font-size:13px;margin-left:auto}
+@media(max-width:900px){.stage{display:flex;flex-direction:column}.pic{height:auto;width:min(100%,calc(62vh*9/16))}.hint{display:none}}
+</style>
+<section class="stage" aria-label="Player">
+  <div class="line"><p id="desc"></p><span id="vers"></span><button class="btn" id="approve" type="button">Approve this hook</button></div>
+  <div class="screen"><div class="pic" id="pic"><video id="vid" playsinline preload="auto"></video><div id="draw"></div><div class="load" id="load"><span>Loading video</span></div></div></div>
+  <div class="bar" id="bar" role="slider" tabindex="0" aria-label="Position in the video" aria-valuemin="0"><div class="track"></div><div class="fill" id="fill"></div><div class="head" id="head"></div><div id="marks"></div></div>
+  <div class="line">
+    <button class="btn" id="back" type="button" aria-label="Back one frame">&#8249;</button>
+    <button class="btn pri" id="play" type="button">Play</button>
+    <button class="btn" id="fwd" type="button" aria-label="Forward one frame">&#8250;</button>
+    <button class="btn" id="slow" type="button" aria-label="Playback speed">1x</button>
+    <span class="tc" id="tc">0:00:00</span>
+    <span class="hint">Space play, arrows one frame, C comment, B box</span>
+  </div>
+</section>
+<style>
+aside{display:flex;flex-direction:column;min-height:0;background:var(--panel);border-left:1px solid var(--line)}
+.compose{display:grid;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.compose label{font-weight:600}
+textarea{width:100%;min-height:78px;resize:vertical;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:16px}
+.list{flex:1;overflow:auto;padding:6px 12px 12px}
+.c{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:#1c2125}
+.c.sel{border-color:var(--acc)}
+.top{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.t{color:#7fd0f2;font-weight:600;background:none;border:0;min-height:32px;padding:0;cursor:pointer;font-variant-numeric:tabular-nums}
+.st{margin-left:auto}.st.draft{color:var(--warn)}.st.sent{color:#7fd0f2}.st.done{color:var(--ok)}
+.c p{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.reply{margin-top:8px;padding:8px 10px;background:#14271f;border-radius:8px;white-space:pre-wrap}
+.c .lnk{background:none;border:0;color:var(--mute);text-decoration:underline;min-height:36px;padding:0 10px 0 0;cursor:pointer;font-size:14px}
+.empty{color:var(--mute);padding:20px 8px}
+.send{border-top:1px solid var(--line);padding:14px 16px;display:grid;gap:8px}
+.send .btn{width:100%}
+.send small{font-size:13px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#2a3237;border:1px solid #47535a;padding:12px 18px;border-radius:10px;max-width:min(92vw,460px);z-index:9}
+@media(max-width:900px){aside{border-left:0;border-top:1px solid var(--line)}.list{overflow:visible}}
+</style>
+<aside aria-label="Notes">
+  <form class="compose" id="form">
+    <label for="txt" id="at">Note at 0:00:00</label>
+    <textarea id="txt" placeholder="What should change here?"></textarea>
+    <div class="line"><button class="btn pri" type="submit" id="add">Add note</button><button class="btn" type="button" id="boxb" aria-pressed="false">Mark an area</button></div>
+  </form>
+  <div class="list" id="list"><div class="empty">Loading notes</div></div>
+  <div class="send">
+    <button class="btn go" id="send" type="button" disabled>Send notes</button>
+    <button class="btn" id="copy" type="button" hidden>Copy notes as text</button>
+    <small id="status">Connecting</small>
+  </div>
+</aside>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+{
+// To add a revised cut: append {v:2, src:'h1-v2.mp4'} to that hook's list. Notes keep their own version.
+const HOOKS=[
+ {id:'H1',say:'If your pee looks like the foam on top of a beer',cuts:[{v:1,src:'h1-v1.mp4'}]},
+ {id:'H2',say:'Every time you pee, you notice tiny bubbles',cuts:[{v:1,src:'h2-v1.mp4'}]},
+ {id:'H3',say:'If your pee looks like beer foam',cuts:[{v:1,src:'h3-v1.mp4'}]},
+ {id:'H4',say:'If your pee leaves a layer of foam like a freshly poured beer',cuts:[{v:1,src:'h4-v1.mp4'}]},
+ {id:'H5',say:'You look down after peeing, and there it is again',cuts:[{v:1,src:'h5-v1.mp4'}]}];
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLScrMWd558VBSsV9L3cHbVlwrzU0KFS9SgrDwedJkZSRRbZqEQ/formResponse',FIELD='entry.1331082264';
+// Notes fixed in a later cut: {noteId:'what was changed'}
+const DONE={};
+const FPS=30,$=i=>document.getElementById(i),vid=$('vid');
+let hook=HOOKS[0],cut=hook.cuts.at(-1),notes=[],oks=[],db=null,shared=false,sel=null,box=null,arm=false,want=0;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=(x,a,b)=>Math.min(b,Math.max(a,Number(x)||0));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('hbf106-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('hbf106-'+k,JSON.stringify(v))}catch{}}};
+const tc=f=>{const s=Math.floor(f/FPS);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+':'+String(f%FPS).padStart(2,'0')};
+const last=()=>Math.max(0,Math.round((vid.duration||0)*FPS)-1);
+const fr=()=>num(Math.floor(vid.currentTime*FPS+.01),0,last());
+const toast=m=>{const e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,5000)};
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+
+// player: seek to the middle of a frame so the picture always matches the timecode
+const seek=f=>{vid.pause();vid.currentTime=(num(f,0,last())+.5)/FPS};
+const tick=()=>{const f=fr(),p=last()?f/last()*100:0;$('fill').style.width=p+'%';$('head').style.left=p+'%';$('tc').textContent=tc(f)+' / '+tc(last());$('at').textContent='Note at '+tc(f)+(box?', area marked':'');$('bar').setAttribute('aria-valuenow',f);$('bar').setAttribute('aria-valuemax',last());$('bar').setAttribute('aria-valuetext',tc(f));
+ if(sel&&!vid.paused){sel=null;paint()}};
+const toggle=()=>{if(vid.paused){box=null;setArm(false);vid.play().catch(()=>toast('Press play again to start the video.'))}else vid.pause()};
+async function load(src){
+ $('load').hidden=false;$('load').firstChild.textContent='Loading video';whole.on=null;if(vid.src.startsWith('blob:'))URL.revokeObjectURL(vid.src);vid.src=src;
+ vid.onerror=()=>whole(src);
+}
+// used when the video cannot stream or cannot jump to a frame: fetch the whole file, with progress
+async function whole(src){
+ if(cut.src!==src)return;const say=t=>{$('load').hidden=false;$('load').firstChild.textContent=t};
+ if(whole.on===src){if(vid.src.startsWith('blob:'))say('This video did not load. Reload the page.');return}whole.on=src;
+ try{const r=await fetch(src,{cache:'no-store'});if(!r.ok)throw 0;const all=+r.headers.get('content-length'),R=r.body.getReader(),parts=[];let n=0;
+  for(;;){const{done,value}=await R.read();if(done)break;parts.push(value);n+=value.length;if(cut.src!==src){whole.on=null;return}say('Loading video'+(all>=n?', '+Math.round(n/all*100)+'%':''))}
+  const keep=fr();if(keep)want=keep;vid.src=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}))}catch{whole.on=null;say('This video did not load. Reload the page.')}
+}
+vid.addEventListener('loadedmetadata',()=>{const s=vid.seekable;if(!vid.src.startsWith('blob:')&&(!s.length||s.end(s.length-1)<vid.duration-1))whole(cut.src)});
+vid.addEventListener('loadedmetadata',()=>{if(want){seek(want);want=0}tick();render()});
+vid.addEventListener('loadeddata',()=>{if(!whole.on||vid.src.startsWith('blob:'))$('load').hidden=true});
+for(const e of['timeupdate','seeked'])vid.addEventListener(e,tick);
+vid.addEventListener('play',()=>$('play').textContent='Pause');vid.addEventListener('pause',()=>$('play').textContent='Play');
+(function loop(){if(!vid.paused)tick();requestAnimationFrame(loop)})();
+$('play').onclick=toggle;$('back').onclick=()=>seek(fr()-1);$('fwd').onclick=()=>seek(fr()+1);
+$('slow').onclick=()=>{const s=[1,.5,.25,1.5];vid.playbackRate=s[(s.indexOf(vid.playbackRate)+1)%4];$('slow').textContent=vid.playbackRate+'x'};
+{const bar=$('bar');let d=false;const go=e=>{const r=bar.getBoundingClientRect();sel=null;box=null;seek(Math.round(num((e.clientX-r.left)/r.width,0,1)*last()));paint()};
+ bar.addEventListener('pointerdown',e=>{if(e.target.closest('.mk'))return;d=true;bar.setPointerCapture(e.pointerId);go(e)});
+ bar.addEventListener('pointermove',e=>d&&go(e));for(const x of['pointerup','pointercancel'])bar.addEventListener(x,()=>d=false)}
+
+// area marking
+const dr=$('draw');
+function setArm(v){arm=v;dr.classList.toggle('arm',v);$('boxb').setAttribute('aria-pressed',v);$('boxb').classList.toggle('on',v);$('boxb').textContent=v?'Drag on the video':box?'Clear area':'Mark an area'}
+$('boxb').onclick=()=>{vid.pause();if(box&&!arm){box=null;setArm(false)}else setArm(!arm);paint();tick()};
+{let s=null;const at=e=>{const r=dr.getBoundingClientRect();return[num((e.clientX-r.left)/r.width,0,1),num((e.clientY-r.top)/r.height,0,1)]};
+ dr.addEventListener('pointerdown',e=>{if(!arm)return;e.preventDefault();s=at(e);sel=null;dr.setPointerCapture(e.pointerId)});
+ dr.addEventListener('pointermove',e=>{if(!s)return;const p=at(e);box=[Math.min(s[0],p[0]),Math.min(s[1],p[1]),Math.abs(p[0]-s[0]),Math.abs(p[1]-s[1])].map(x=>Math.round(x*1000)/1000);paint()});
+ dr.addEventListener('pointerup',()=>{if(!s)return;s=null;if(box&&(box[2]<.015||box[3]<.01))box=null;setArm(false);paint();tick();if(box)$('txt').focus({preventScroll:true})});
+ dr.addEventListener('click',()=>{if(!arm&&!box)toggle();else if(!arm&&vid.paused&&!$('txt').value&&!box)toggle()})}
+function paint(){const n=notes.find(x=>x.id===sel),b=box||n?.box;dr.innerHTML=Array.isArray(b)&&b.length===4?`<div class="box" style="left:${num(b[0],0,1)*100}%;top:${num(b[1],0,1)*100}%;width:${num(b[2],0,1)*100}%;height:${num(b[3],0,1)*100}%"></div>`:''}
+
+// notes
+const by=(h,v)=>notes.filter(n=>n.hook===h&&(v==null||n.v===v)).sort((a,b)=>a.f-b.f||a.at-b.at);
+const ok=(h,v)=>oks.find(o=>o.id===h+'v'+v);
+const LABEL={draft:'Not sent',sent:'Sent',done:'Fixed'};
+function render(){
+ const cs=by(hook.id,cut.v),L=last()||1;
+ $('tabs').innerHTML=HOOKS.map(h=>{const c=h.cuts.at(-1),n=by(h.id).filter(x=>x.status!=='done').length;return`<button class="tab" role="tab" type="button" data-h="${h.id}" aria-selected="${h===hook}">Hook ${h.id[1]}${ok(h.id,c.v)?'<i>approved</i>':n?`<i>${n}</i>`:''}</button>`}).join('');
+ $('vers').innerHTML=hook.cuts.length>1?hook.cuts.map(c=>`<button class="btn ${c===cut?'on':''}" type="button" data-v="${c.v}">Version ${c.v}</button>`).join(' '):'';
+ $('desc').textContent=hook.say;
+ const a=ok(hook.id,cut.v);$('approve').textContent=a?'Approved, undo':'Approve this hook';$('approve').classList.toggle('go',!!a);
+ $('marks').innerHTML=cs.map(n=>`<button class="mk ${n.status==='done'?'done':n.status==='sent'?'sent':''}" type="button" data-id="${esc(n.id)}" aria-label="Note at ${tc(num(n.f,0,1e6))}" style="left:${num(n.f/L*100,0,100)}%"></button>`).join('');
+ $('list').innerHTML=cs.length?cs.map(n=>`<div class="c ${n.id===sel?'sel':''}" data-id="${esc(n.id)}"><div class="top"><button class="t" type="button">${tc(num(n.f,0,1e6))}</button><span>${esc(n.by||'Reviewer')}${n.box?', area marked':''}</span><span class="st ${esc(n.status)}">${LABEL[n.status]||''}</span></div><p>${esc(n.text)}</p>${n.reply?`<div class="reply">${esc(n.reply)}</div>`:''}${n.status==='draft'?'<button class="lnk" type="button" data-edit>Edit</button><button class="lnk" type="button" data-del>Delete</button>':n.status==='done'?'<button class="lnk" type="button" data-re>Not fixed, reopen</button>':''}</div>`).join(''):`<div class="empty">No notes on Hook ${hook.id[1]} yet. Pause where something should change and write it above.</div>`;
+ const d=notes.filter(n=>n.status==='draft'),hs=new Set(d.map(n=>n.hook)).size;
+ $('send').disabled=!d.length&&!oks.some(o=>!o.sent);$('send').textContent=d.length?`Send ${d.length} note${d.length>1?'s':''}${hs>1?` from ${hs} hooks`:''}`:oks.some(o=>!o.sent)?'Send approval':'Send notes';
+ $('copy').hidden=!notes.length;paint()}
+const keep=()=>{store.set('notes',notes);store.set('oks',oks);render()};
+async function save(col,d){if(shared)await db.doc(col+'/'+d.id).set(d);else{const L=col==='notes'?notes:oks,i=L.findIndex(x=>x.id===d.id);i<0?L.push(d):L[i]=d;keep()}}
+async function drop(col,id){if(shared)await db.doc(col+'/'+id).delete();else{if(col==='notes')notes=notes.filter(x=>x.id!==id);else oks=oks.filter(x=>x.id!==id);keep()}}
+const oops=()=>toast('That did not save. Check your connection and try again.');
+const me=()=>$('name').value.trim();
+let editing=null;
+$('form').onsubmit=async e=>{e.preventDefault();const text=$('txt').value.trim();if(!text){$('txt').focus();return}
+ const old=notes.find(n=>n.id===editing);
+ const n=old?{...old,text,box:box||old.box||null}:{id:newId(),hook:hook.id,v:cut.v,f:fr(),text,box:box||null,by:me(),at:Date.now(),status:'draft'};
+ $('add').disabled=true;
+ try{await save('notes',n);$('txt').value='';store.set('draft','');editing=null;box=null;setArm(false);$('add').textContent='Add note';sel=n.id;render();tick()}catch{oops()}
+ $('add').disabled=false};
+const open=n=>{sel=n.id;box=null;seek(n.f);render()};
+$('list').onclick=async e=>{const c=e.target.closest('.c');if(!c)return;const n=notes.find(x=>x.id===c.dataset.id);if(!n)return;
+ try{if(e.target.closest('[data-del]')){await drop('notes',n.id);if(sel===n.id)sel=null;render()}
+ else if(e.target.closest('[data-re]'))await save('notes',{...n,status:'draft'});
+ else{open(n);if(e.target.closest('[data-edit]')){editing=n.id;$('txt').value=n.text;$('add').textContent='Save note';$('txt').focus()}}}catch{oops()}};
+$('marks').onclick=e=>{const m=e.target.closest('.mk'),n=m&&notes.find(x=>x.id===m.dataset.id);if(n){open(n);$('list').querySelector('.sel')?.scrollIntoView({block:'nearest'})}};
+$('approve').onclick=async()=>{const id=hook.id+'v'+cut.v,a=ok(hook.id,cut.v);try{a?await drop('approvals',id):await save('approvals',{id,hook:hook.id,v:cut.v,by:me(),at:Date.now(),sent:false})}catch{oops()}};
+
+// one send covers every hook
+$('send').onclick=async()=>{const d=notes.filter(n=>n.status==='draft'),a=oks.filter(o=>!o.sent);if(!d.length&&!a.length)return;
+ $('send').disabled=true;$('send').textContent='Sending';
+ const all=d.map(n=>({id:n.id,hook:n.hook,v:n.v,f:n.f,time:tc(n.f),text:n.text,box:n.box||null})),id='s'+newId();
+ // long reviews go in parts so each fits one row
+ const parts=[[]];for(const n of all){if(JSON.stringify(parts.at(-1)).length+JSON.stringify(n).length>20000)parts.push([]);parts.at(-1).push(n)}
+ try{for(let i=0;i<parts.length;i++){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),20000);
+   await fetch(FORM,{method:'POST',mode:'no-cors',credentials:'omit',signal:ctl.signal,body:new URLSearchParams({[FIELD]:JSON.stringify({id,part:i+1,of:parts.length,by:me(),at:new Date().toISOString(),notes:parts[i],approved:i?[]:a.map(o=>o.id)})})});clearTimeout(t)}
+  for(const n of d)n.status='sent';for(const o of a)o.sent=true;keep();
+  toast(d.length?`Sent ${d.length} note${d.length>1?'s':''}. Thank you, you can close this page.`:'Approval sent.')}catch{toast('Not sent. Check your connection and press Send again.');render()}};
+$('copy').onclick=async()=>{const t='HBF106 revision notes'+(me()?' from '+me():'')+'\n'+HOOKS.map(h=>{const c=by(h.id).filter(n=>n.status!=='done');return c.length?'\nHook '+h.id[1]+'\n'+c.map(n=>`${tc(n.f)}  ${n.text}${n.box?' (area: '+n.box.map(x=>Math.round(x*100)+'%').join(' ')+')':''}`).join('\n'):ok(h.id,h.cuts.at(-1).v)?'\nHook '+h.id[1]+'\nApproved':''}).filter(Boolean).join('\n');
+ try{await navigator.clipboard.writeText(t);toast('Copied. Paste it into your chat with the editor.')}catch{$('txt').value=t;$('txt').select();toast('Copy the text from the note box.')}};
+
+// views, keys, remembered input
+function pick(h,c,f){hook=h;cut=c||h.cuts.at(-1);sel=null;box=null;editing=null;$('add').textContent='Add note';setArm(false);want=f||0;load(cut.src);if(location.hash.slice(1)!==h.id.toLowerCase())history.replaceState(null,'','#'+h.id.toLowerCase());render()}
+const fromHash=()=>HOOKS.find(h=>h.id.toLowerCase()===location.hash.slice(1))||HOOKS[0];
+$('tabs').onclick=e=>{const b=e.target.closest('.tab');if(b)pick(HOOKS.find(h=>h.id===b.dataset.h))};
+$('vers').onclick=e=>{const b=e.target.closest('[data-v]');if(b)pick(hook,hook.cuts.find(c=>c.v==b.dataset.v),fr())};
+addEventListener('hashchange',()=>{const h=fromHash();if(h!==hook)pick(h)});
+addEventListener('keydown',e=>{if(e.target.matches('textarea,input')||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();
+ if(k===' '&&!e.target.closest('button')){e.preventDefault();toggle()}else if(k==='arrowleft'){e.preventDefault();seek(fr()-(e.shiftKey?10:1))}else if(k==='arrowright'){e.preventDefault();seek(fr()+(e.shiftKey?10:1))}
+ else if(k==='c'){e.preventDefault();vid.pause();$('txt').focus()}else if(k==='b')$('boxb').click()});
+$('txt').addEventListener('focus',()=>vid.pause());$('txt').addEventListener('input',()=>store.set('draft',$('txt').value));$('txt').value=store.get('draft','');
+$('name').value=store.get('name','');$('name').addEventListener('input',()=>store.set('name',$('name').value));
+for(const n of notes=store.get('notes',[]))if(DONE[n.id]!=null&&n.status==='sent'){n.status='done';n.reply=DONE[n.id]}
+oks=store.get('oks',[]);$('status').textContent='Notes are kept in this browser until you press Send.';
+addEventListener('beforeunload',e=>{if(notes.some(n=>n.status==='draft'))e.preventDefault()});
+pick(fromHash());
+}
+</script>
+</body>
+</html>
